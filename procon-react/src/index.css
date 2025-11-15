@@ -1,0 +1,109 @@
+/* src/index.css */
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Apply default font families, text color, background, and line-height globally */
+body {
+  @apply font-body text-textDark bg-lightBg;
+  line-height: 1.6;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Base styles for anchors - ensures they use theme colors by default */
+a {
+  @apply text-primary transition-colors duration-300;
+}
+a:hover {
+  @apply text-accent;
+}
+
+/* Default font for headings */
+h1, h2, h3, h4, h5, h6 {
+  @apply font-heading;
+}
+
+/* --- Container Definition (FINAL FIX) --- */
+.container {
+  @apply w-full mx-auto px-md; /* Keep these utility classes */
+  max-width: 1200px; /* <--- Directly set the max-width value here */
+}
+
+/* --- Custom Button Styles using @apply --- */
+
+/* Base Button Style */
+.btn {
+  @apply inline-block px-lg py-md rounded-md font-semibold text-center no-underline cursor-pointer
+         transition-all duration-300 ease-in-out border-2; /* Add border-2 for consistency if your original had it */
+}
+
+/* Primary Button */
+.btn--primary {
+  @apply bg-primary text-textLight border-primary
+         hover:bg-blue-700 hover:border-blue-700; /* Adjust hover color if 'blue-700' isn't in your theme, or use a custom primary-dark color */
+}
+
+/* Secondary Button (for Hero section, etc.) */
+.btn--secondary {
+  @apply bg-transparent text-primary border-primary
+         hover:bg-primary hover:text-textLight;
+}
+
+/* Light Button (e.g., in About section) */
+.btn--light {
+  @apply bg-textLight text-primary border-textLight
+         hover:bg-primary hover:text-textLight hover:border-primary;
+}
+
+/* Text Button (e.g., "Learn More" in Services section) */
+.btn--text {
+  @apply bg-transparent border-transparent text-primary px-0 py-0
+         hover:text-accent hover:translate-x-1; /* Add a subtle translate-x effect */
+}
+
+/* CTA Button (e.g., "Start Your Project Today") */
+.btn--cta {
+  @apply bg-textLight text-primary border-textLight text-lg px-xl py-md rounded-lg shadow-lg
+         hover:bg-primary hover:text-textLight hover:border-primary;
+}
+
+/* Submit Button (e.g., in Contact form) */
+.btn--submit {
+    @apply bg-primary text-textLight border-primary
+           hover:bg-blue-700 hover:border-blue-700; /* Similar to primary, adjust hover as needed */
+}
+
+/* Specific adjustments for hero buttons to ensure full width on mobile */
+.hero__buttons .btn {
+    @apply w-full md:w-auto; /* Ensures buttons take full width on small screens */
+}
+
+/* --- NEW: Hero Section Gradient Overlay using Pseudo-element --- */
+.hero-overlay-gradient {
+  position: relative; /* Ensure the parent is relative for the absolute pseudo-element */
+  overflow: hidden; /* Optional: if you have anything overflowing the section itself */
+}
+
+.hero-overlay-gradient::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  /* Use your desired gradient here. This example fades from dark to transparent black. */
+  background: linear-gradient(to bottom, rgba(0,0,0,0.7), rgba(0,0,0,0.2));
+  /* Set z-index lower than your content's z-index */
+  z-index: 1; /* Match what we used for the div, content will be z-10 */
+  display: block; /* Ensure it behaves as a block element */
+}
+
+/* Optional: To ensure content is always on top, if content is inside the .hero-overlay-gradient */
+/* This ensures any direct children of .hero-overlay-gradient are above the ::before pseudo-element */
+.hero-overlay-gradient > * {
+  position: relative; /* Create a new stacking context */
+  z-index: 2; /* Ensure it's above the ::before (z-index: 1) */
+}
